@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPOB Digital - Layanan Pembayaran Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2d6ff7;
+            --secondary: #1e40af;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #0da271;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 25px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--dark);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: #e0f2fe;
+            color: var(--primary);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Content Area */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .balance-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-3px);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .pulsa { background-color: var(--primary); }
+        .paket-data { background-color: var(--accent); }
+        .listrik { background-color: var(--warning); }
+        .game { background-color: var(--danger); }
+        .air { background-color: #3b82f6; }
+        .internet { background-color: #8b5cf6; }
+        .bpjs { background-color: #06b6d4; }
+        .pdam { background-color: #f97316; }
+
+        .action-label {
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Recent Transactions */
+        .recent-transactions {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .transaction-item:hover {
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .transaction-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .transaction-details p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        .success { color: var(--accent); }
+        .pending { color: var(--warning); }
+        .failed { color: var(--danger); }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 111, 247, 0.1);
+        }
+
+        .qris-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .qris-image {
+            max-width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .verification-notice {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #334155;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .action-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .balance-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .action-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .transaction-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>PPOB Digital</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Beranda</a></li>
+                        <li><a href="#">Layanan</a></li>
+                        <li><a href="#">Riwayat</a></li>
+                        <li><a href="#">Bantuan</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="loginBtn">
+                        <i class="fas fa-user"></i> Masuk
+                    </button>
+                    <button class="btn btn-primary" id="registerBtn">
+                        <i class="fas fa-user-plus"></i> Daftar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="dashboard">
+            <!-- Sidebar Menu -->
+            <aside class="sidebar">
+                <h3>Menu Utama</h3>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-home"></i> Beranda
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-mobile-alt"></i> Pulsa & Data
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-bolt"></i> Listrik & PLN
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-gamepad"></i> Top Up Game
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-tv"></i> TV & Internet
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-tint"></i> PDAM & Air
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-file-invoice"></i> BPJS & Asuransi
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-credit-card"></i> E-Wallet
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-history"></i> Riwayat Transaksi
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i> Pengaturan
+                </a>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Balance Card -->
+                <section class="balance-card">
+                    <div class="balance-header">
+                        <div>
+                            <div class="balance-label">Saldo Anda</div>
+                            <div class="balance-amount">Rp 1.250.000</div>
+                        </div>
+                        <div>
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="balance-actions">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-plus"></i> Top Up
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-exchange-alt"></i> Transfer
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-history"></i> Riwayat
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <h2 class="section-title">Layanan Cepat</h2>
+                    <div class="action-grid">
+                        <div class="action-item" data-service="pulsa">
+                            <div class="action-icon pulsa">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <span class="action-label">Pulsa</span>
+                        </div>
+                        <div class="action-item" data-service="paket-data">
+                            <div class="action-icon paket-data">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <span class="action-label">Paket Data</span>
+                        </div>
+                        <div class="action-item" data-service="listrik">
+                            <div class="action-icon listrik">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <span class="action-label">Listrik</span>
+                        </div>
+                        <div class="action-item" data-service="game">
+                            <div class="action-icon game">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <span class="action-label">Top Up Game</span>
+                        </div>
+                        <div class="action-item" data-service="air">
+                            <div class="action-icon air">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <span class="action-label">PDAM</span>
+                        </div>
+                        <div class="action-item" data-service="internet">
+                            <div class="action-icon internet">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                            <span class="action-label">TV & Internet</span>
+                        </div>
+                        <div class="action-item" data-service="bpjs">
+                            <div class="action-icon bpjs">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <span class="action-label">BPJS</span>
+                        </div>
+                        <div class="action-item" data-service="pdam">
+                            <div class="action-icon pdam">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <span class="action-label">Lainnya</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="recent-transactions">
+                    <h2 class="section-title">Transaksi Terbaru</h2>
+                    <div class="transaction-list">
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-icon pulsa">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>Isi Pulsa</h4>
+                                    <p>081234567890 • 12 Jun 2023</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount success">- Rp 50.000</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-icon listrik">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>Token Listrik</h4>
+                                    <p>12345678901 • 11 Jun 2023</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount success">- Rp 100.000</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-icon game">
+                                    <i class="fas fa-gamepad"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>Top Up Mobile Legends</h4>
+                                    <p>ID: 1234567 • 10 Jun 2023</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount success">- Rp 75.000</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-icon paket-data">
+                                    <i class="fas fa-wifi"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>Paket Data 10GB</h4>
+                                    <p>081234567890 • 09 Jun 2023</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount success">- Rp 89.000</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Masuk ke Akun Anda</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="verification-notice">
+                <i class="fas fa-shield-alt"></i> Verifikasi otomatis aktif - Masukkan nomor HP Anda
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="phone">Nomor Handphone</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="Contoh: 081234567890" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Kata Sandi</label>
+                    <input type="password" class="form-control" id="password" placeholder="Masukkan kata sandi" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
+            </form>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="#" style="color: var(--primary); text-decoration: none;">Lupa kata sandi?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Pembayaran QRIS</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="qris-container">
+                <img src="https://drive.google.com/uc?export=view&id=1Pyl5tz4WI9QV9b-124rl8hvw9uWggVn1" alt="QRIS Code" class="qris-image">
+                <p style="margin-top: 15px; font-weight: 500;">Scan QR Code di atas untuk melakukan pembayaran</p>
+            </div>
+            <div class="verification-notice">
+                <i class="fas fa-check-circle"></i> Pembayaran akan diverifikasi secara otomatis
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary" id="confirmPayment">
+                    <i class="fas fa-check"></i> Konfirmasi Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PPOB Digital</h3>
+                    <p>Layanan pembayaran online terpercaya untuk semua kebutuhan Anda. Bayar tagihan, beli pulsa, top up game, dan banyak lagi.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pulsa & Paket Data</a></li>
+                        <li><a href="#">Token Listrik</a></li>
+                        <li><a href="#">Top Up Game</a></li>
+                        <li><a href="#">Pembayaran Tagihan</a></li>
+                        <li><a href="#">TV & Internet</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pembayaran</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@ppobdigital.com</li>
+                        <li><i class="fas fa-phone"></i> +6283172916537</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jawa Timur, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 PPOB Digital. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functionality
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginModal = document.getElementById('loginModal');
+        const paymentModal = document.getElementById('paymentModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const actionItems = document.querySelectorAll('.action-item');
+        const confirmPaymentBtn = document.getElementById('confirmPayment');
+
+        // Show login modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Show register modal (for demo, same as login)
+        registerBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Close modal when close button is clicked
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                paymentModal.style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === paymentModal) {
+                paymentModal.style.display = 'none';
+            }
+        });
+
+        // Show payment modal when service is selected
+        actionItems.forEach(item => {
+            item.addEventListener('click', () => {
+                paymentModal.style.display = 'flex';
+            });
+        });
+
+        // Simulate payment confirmation
+        confirmPaymentBtn.addEventListener('click', () => {
+            alert('Pembayaran berhasil! Transaksi Anda sedang diproses.');
+            paymentModal.style.display = 'none';
+            
+            // Simulate auto verification
+            setTimeout(() => {
+                alert('Transaksi Anda telah berhasil diverifikasi dan diproses!');
+            }, 2000);
+        });
+
+        // Auto verification simulation for login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('phone').value;
+            
+            // Show loading/verification message
+            alert(`Verifikasi otomatis untuk nomor ${phone}...`);
+            
+            // Simulate auto verification process
+            setTimeout(() => {
+                alert('Login berhasil! Anda telah terverifikasi.');
+                loginModal.style.display = 'none';
+            }, 1500);
+        });
+
+        // Simulate auto order processing
+        setInterval(() => {
+            // In a real app, this would check for new orders from the server
+            const hasNewOrder = Math.random() > 0.7; // 30% chance of new order
+            
+            if (hasNewOrder) {
+                const services = ['Pulsa', 'Paket Data', 'Token Listrik', 'Top Up Game'];
+                const randomService = services[Math.floor(Math.random() * services.length)];
+                
+                // Show notification for new order
+                console.log(`Pesanan baru: ${randomService} - Diproses otomatis`);
+                
+                // In a real app, this would process the order automatically
+                setTimeout(() => {
+                    console.log(`Pesanan ${randomService} berhasil diproses!`);
+                }, 2000);
+            }
+        }, 10000); // Check every 10 seconds
+    </script>
+</body>
+</html>
